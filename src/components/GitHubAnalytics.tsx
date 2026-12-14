@@ -233,6 +233,7 @@ function GitHubAnalytics() {
 
   return (
     <section className="content-section github-section" aria-labelledby="github-heading">
+      <p className="section-eyebrow">01 <span>/</span> OPEN SOURCE ACTIVITY</p>
       <div className="section-heading-row">
         <h2 id="github-heading">GitHub Activity</h2>
         <a href={`https://github.com/${username}`} target="_blank" rel="noreferrer">@{username}</a>

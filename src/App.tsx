@@ -1,93 +1,88 @@
 import GitHubAnalytics from './components/GitHubAnalytics'
-
-const projects = [
-  {
-    name: 'Employee Management System',
-    description: 'Real-time employee records with instant updates and no page reloads.',
-  },
-  {
-    name: 'Expense Tracker Pro',
-    description: 'Recalculates and visualizes spending as entries are added.',
-  },
-  {
-    name: 'Smart Inventory Management System',
-    description: 'Dashboard logic for multi-condition inventory and stock tracking.',
-  },
-  {
-    name: 'Inventory Management System',
-    description: 'Streamlined item records and stock tracking.',
-  },
-  {
-    name: 'Personal Finance Tracker',
-    description: 'Visualizes income and expenses to reveal spending patterns.',
-  },
-  {
-    name: 'Weather App',
-    description: 'Location-based weather updates from a public API.',
-  },
-  {
-    name: 'Movie Search App',
-    description: 'Searches and filters movie data from a public API.',
-  },
-]
-
-const githubRepositories = 'https://github.com/eljaybernaldez?tab=repositories'
+import HeroScene from './components/HeroScene'
+import { projects, githubRepositories } from './data/projects'
 
 const skills = [
-  ['Programming', 'HTML5, CSS3, JavaScript'],
-  ['Frameworks', 'React.js, Tailwind CSS'],
+  ['Programming language', 'JavaScript'],
+  ['Frontend', 'HTML5, CSS3'],
+  ['Frameworks & libraries', 'React.js, Tailwind CSS'],
   ['Core concepts', 'Data structures, problem solving'],
-  ['Tools', 'GitHub, Git, AI-assisted coding'],
+  ['Tools', 'Git, GitHub, AI-assisted coding'],
 ]
 
 function App() {
   return (
     <main className="page">
       <header className="intro">
-        <div className="intro-heading">
-          <img className="profile-photo" src="/images/profile-photo.jpg" alt="Eljay Bernaldez" />
-          <div>
-            <h1>Eljay Bernaldez</h1>
-            <p className="location">Aspiring Frontend Developer based in the Philippines.</p>
+        <div className="intro-content">
+          <p className="eyebrow">DEVELOPER PORTFOLIO <span>·</span> PHILIPPINES</p>
+          <div className="intro-heading">
+            <img className="profile-photo" src="/images/profile-photo.jpg" alt="Eljay Bernaldez" />
+            <div>
+              <h1>Eljay Bernaldez</h1>
+              <p className="location">Aspiring Frontend Developer based in the Philippines.</p>
+            </div>
           </div>
-        </div>
 
-        <div className="intro-copy">
-          <p>
-            I&apos;m a third-year Information Technology student at Sumulong College of Arts and
-            Sciences. I build real-time dashboards and API-integrated web applications using
-            HTML5, CSS3, JavaScript, and React.
-          </p>
-          <p>
-            I&apos;m seeking an internship where I can contribute to real-world projects and keep
-            growing toward full-stack development with the MERN stack.
-          </p>
-        </div>
+          <div className="intro-copy">
+            <p>
+              I&apos;m a third-year Information Technology student at Sumulong College of Arts and
+              Sciences. I build real-time dashboards and API-integrated web applications using
+              HTML5, CSS3, JavaScript, and React.
+            </p>
+            <p>
+              I&apos;m seeking an internship where I can contribute to real-world projects and keep
+              growing toward full-stack development with the MERN stack.
+            </p>
+          </div>
 
-        <nav className="social-links" aria-label="Social links">
-          <a href="https://github.com/eljaybernaldez" target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-        </nav>
+          <nav className="social-links" aria-label="Portfolio links">
+            <a href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+            <a href="https://github.com/eljaybernaldez" target="_blank" rel="noreferrer">
+              GitHub profile <span aria-hidden="true">↗</span>
+            </a>
+          </nav>
+        </div>
+        <HeroScene />
       </header>
 
       <GitHubAnalytics />
 
-      <section className="content-section projects" aria-labelledby="projects-heading">
+      <section className="content-section projects" id="projects" aria-labelledby="projects-heading">
+        <p className="section-eyebrow">02 <span>/</span> SELECTED BUILDS</p>
         <h2 id="projects-heading">Projects</h2>
         <ul className="project-list">
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <li className="project-row" key={project.name}>
-              <a href={githubRepositories} target="_blank" rel="noreferrer">
-                {project.name}
-              </a>
-              <span className="project-description"> - {project.description}</span>
+              <span className="project-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <div className="project-copy">
+                <a href={githubRepositories} target="_blank" rel="noreferrer">
+                  {project.name}<span className="project-arrow" aria-hidden="true"> ↗</span>
+                </a>
+                <div className={`project-hover-preview project-hover-preview-${index + 1}`} aria-hidden="true">
+                  <div className="project-preview-illustration">
+                    <div className="project-preview-toolbar"><i /><i /><i /><span>PROJECT VIEW</span></div>
+                    <div className="project-preview-body">
+                      <div className="project-preview-rail"><i /><i /><i /><i /></div>
+                      <div className="project-preview-content">
+                        <span className="project-preview-heading" />
+                        <div className="project-preview-metrics"><i /><i /><i /></div>
+                        <div className="project-preview-chart"><i /><i /><i /><i /><i /><i /><i /></div>
+                        <span className="project-preview-lines" />
+                      </div>
+                    </div>
+                  </div>
+                  <span className="project-preview-disclaimer">ILLUSTRATIVE PLACEHOLDER · NOT A SCREENSHOT</span>
+                </div>
+                <p className="project-description">{project.description}</p>
+              </div>
             </li>
           ))}
         </ul>
       </section>
 
       <section className="content-section education" aria-labelledby="education-heading">
+        <p className="section-eyebrow">03 <span>/</span> EDUCATION</p>
         <h2 id="education-heading">Education</h2>
         <p className="education-row">
           <strong>Bachelor of Science in Information Technology</strong>
@@ -97,6 +92,7 @@ function App() {
       </section>
 
       <section className="content-section skills" aria-labelledby="skills-heading">
+        <p className="section-eyebrow">04 <span>/</span> TOOLKIT</p>
         <h2 id="skills-heading">Skills &amp; Expertise</h2>
         <ul className="skills-list">
           {skills.map(([label, detail]) => (
