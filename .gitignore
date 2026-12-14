@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.npm-cache/
+.edge-profile/
+.edge-debug-profile/
+.codex/config.toml
+*.tsbuildinfo
+preview*.png
+.inspect-browser.mjs
