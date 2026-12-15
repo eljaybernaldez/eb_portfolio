@@ -11,45 +11,47 @@ const skills = [
 ]
 
 function App() {
+  const currentYear = new Date().getFullYear()
+
   return (
-    <main className="page">
-      <header className="intro">
-        <div className="intro-content">
-          <p className="eyebrow">DEVELOPER PORTFOLIO <span>·</span> PHILIPPINES</p>
-          <div className="intro-heading">
-            <img className="profile-photo" src="/images/profile-photo.jpg" alt="Eljay Bernaldez" />
-            <div>
-              <h1>Eljay Bernaldez</h1>
-              <p className="location">Aspiring Frontend Developer based in the Philippines.</p>
+    <>
+      <main className="page" id="top">
+        <header className="intro">
+          <div className="intro-content">
+            <p className="eyebrow">DEVELOPER PORTFOLIO <span>·</span> PHILIPPINES</p>
+            <div className="intro-heading">
+              <img className="profile-photo" src="/images/profile-photo.jpg" alt="Eljay Bernaldez" />
+              <div>
+                <h1>Eljay Bernaldez</h1>
+                <p className="location">Aspiring Frontend Developer based in the Philippines.</p>
+              </div>
             </div>
-          </div>
 
-          <div className="intro-copy">
-            <p>
-              I&apos;m a third-year Information Technology student at Sumulong College of Arts and
-              Sciences. I build real-time dashboards and API-integrated web applications using
-              HTML5, CSS3, JavaScript, and React.
-            </p>
-            <p>
-              I&apos;m seeking an internship where I can contribute to real-world projects and keep
-              growing toward full-stack development with the MERN stack.
-            </p>
-          </div>
+            <div className="intro-copy">
+              <p>
+                I&apos;m a third-year Information Technology student at Sumulong College of Arts and
+                Sciences. I build real-time dashboards and API-integrated web applications using
+                HTML5, CSS3, JavaScript, and React.
+              </p>
+              <p>
+                I&apos;m seeking an internship where I can contribute to real-world projects and keep
+                growing toward full-stack development with the MERN stack.
+              </p>
+            </div>
 
-          <nav className="social-links" aria-label="Portfolio links">
-            <a href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
-            <a href="https://github.com/eljaybernaldez" target="_blank" rel="noreferrer">
-              GitHub profile <span aria-hidden="true">↗</span>
-            </a>
-          </nav>
-        </div>
-        <HeroScene />
-      </header>
+            <nav className="social-links" aria-label="Portfolio links">
+              <a href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+              <a href="https://github.com/eljaybernaldez" target="_blank" rel="noreferrer">
+                GitHub profile <span aria-hidden="true">↗</span>
+              </a>
+            </nav>
+          </div>
+          <HeroScene />
+        </header>
 
       <GitHubAnalytics />
 
       <section className="content-section projects" id="projects" aria-labelledby="projects-heading">
-        <p className="section-eyebrow">02 <span>/</span> SELECTED BUILDS</p>
         <h2 id="projects-heading">Projects</h2>
         <ul className="project-list">
           {projects.map((project, index) => (
@@ -82,7 +84,6 @@ function App() {
       </section>
 
       <section className="content-section education" aria-labelledby="education-heading">
-        <p className="section-eyebrow">03 <span>/</span> EDUCATION</p>
         <h2 id="education-heading">Education</h2>
         <p className="education-row">
           <strong>Bachelor of Science in Information Technology</strong>
@@ -91,19 +92,35 @@ function App() {
         <p className="education-note">3rd Year Student</p>
       </section>
 
-      <section className="content-section skills" aria-labelledby="skills-heading">
-        <p className="section-eyebrow">04 <span>/</span> TOOLKIT</p>
-        <h2 id="skills-heading">Skills &amp; Expertise</h2>
-        <ul className="skills-list">
-          {skills.map(([label, detail]) => (
-            <li key={label}>
-              <strong>{label}</strong>
-              <span> - {detail}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </main>
+        <section className="content-section skills" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Skills &amp; Expertise</h2>
+          <ul className="skills-list">
+            {skills.map(([label, detail]) => (
+              <li key={label}>
+                <strong>{label}</strong>
+                <span> - {detail}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
+
+      <footer className="page-footer">
+        <div className="footer-intro">
+          <p className="footer-name">Eljay Bernaldez</p>
+          <p>Frontend Developer · Philippines</p>
+          <p className="footer-availability">Open to internship opportunities</p>
+        </div>
+        <nav className="footer-links" aria-label="Footer navigation">
+          <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          <a href="#projects">Projects <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/eljaybernaldez" target="_blank" rel="noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+        <p className="footer-copyright">© {currentYear} Eljay Bernaldez</p>
+      </footer>
+    </>
   )
 }
 
